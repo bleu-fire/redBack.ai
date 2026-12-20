@@ -1,6 +1,4 @@
 
-import { style } from "@/app/(auth)/login";
-import { Button } from "@react-navigation/elements";
 import { View , Text, Pressable, StyleSheet } from "react-native";
 
 type  BottonProp = {
@@ -8,7 +6,7 @@ type  BottonProp = {
     onPress: ()=> void
 }
 
-export default  function ({title , onPress}:BottonProp){
+export default function ButtonForLoginAndRegister({title , onPress}:BottonProp){
 return(
        <View>
        <Pressable style={styles.ButtonStyleSheet} onPress={onPress}>
