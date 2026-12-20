@@ -1,6 +1,7 @@
 
 import { Request, Response, NextFunction } from 'express';
 import { IdentificationModel } from './identification.model';
+import { bus } from '../products/product.events';
 import { AppError } from '@/middlewares/error.middleware';
 
 
@@ -13,6 +14,11 @@ export class IdentificationController {
             if(!Identification){
                 throw new AppError('error in the identification data' ,404)
             }
+            bus.emit('identification.created', {
+                userId: String(Identification.userId),
+                speciesId: Identification.topPrediction?.speciesId?.toString(),
+                confidence: Identification.topPrediction?.confidence ?? 0,
+            })
             res.status(201).json({status:'success' ,data:Identification})
         }
         catch(err){
