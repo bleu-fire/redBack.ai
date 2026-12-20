@@ -7,26 +7,25 @@ import { errorHandler } from './middlewares/error.middleware';
 
 const app: Application = express();
 
-// 1. Middlewares global
+// Global middleware
 app.use(express.json());
 
-// 2. Routes
+// Routes
 app.get('/health', (req: Request, res: Response) => {
   res.status(200).json({
     status: 'success',
-    message: 'redBack.ai API khddama bikhir!',
+    message: 'API is running',
     timestamp: new Date().toISOString(),
   });
 });
 
-// Routes API  Auth
+// Authentication routes
 app.use('/api/auth', authRoutes);
-
 
 registerProductHandlers();
 app.use('/api/v1/products', productRoutes);
 
-// 4. Global Error Handler (huwa l-kher ga3)
+// Global error handler
 app.use(errorHandler);
 
 export default app;

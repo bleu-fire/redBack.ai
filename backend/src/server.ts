@@ -3,15 +3,14 @@ import { config } from './config/env';
 import { connectDB } from './config/db';
 
 const startServer = async () => {
-  // 1. Nconnectiw l database
+  // Connect to the database
   await connectDB();
 
-  // 2. Nlanciw l server d Express
+  // Start the Express server
   app.listen(config.port, () => {
-    console.log(`Server khddam f port: http://localhost:${config.port}`);
-    console.log(` Environment: ${config.nodeEnv}`);
+    console.log(`Server listening at http://localhost:${config.port}`);
+    console.log(`Environment: ${config.nodeEnv}`);
   });
 };
 
 startServer();
-

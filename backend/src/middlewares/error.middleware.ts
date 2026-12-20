@@ -8,7 +8,7 @@ export class AppError extends Error {
   constructor(message: string, statusCode: number) {
     super(message);
     this.statusCode = statusCode;
-    this.status = (statusCode >= 400 && statusCode<500)? 'fail':'code';
+    this.status = (statusCode >= 400 && statusCode < 500) ? 'fail' : 'code';
     this.isOperational = true;
 
     Error.captureStackTrace(this, this.constructor);
@@ -28,7 +28,6 @@ export const errorHandler = (
 
   res.status(err.statusCode).json({
     status: err.status,
-    message: err.message || 'Wqe3 mochkil f le serveur',
+    message: err.message || 'Server error',
   });
 };
-
